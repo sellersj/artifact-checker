@@ -48,8 +48,8 @@ import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.Unmarshaller;
 
 /**
- * If doing this on a computer that hasn't updated the owasp dependency check data, it be can be done by calling the
- * <code>org.owasp:dependency-check-maven:RELEASE:update-only</code>
+ * If doing this on a computer that hasn't updated the owasp dependency check data, it be can be
+ * done by calling the <code>org.owasp:dependency-check-maven:RELEASE:update-only</code>
  *
  * @author sellersj
  *
@@ -85,6 +85,9 @@ public class DownloadArtifacts {
     private String nexusUrl;
 
     public static final String WORKING_DIR = "target/cloned-projects/";
+
+    /** Use a wrapper version controlled to run all the paths for the projects. s */
+    public static final File MVNW_PATH = new File("mvnw");
 
     /**
      * The place where we store the files we've generated from the project, the ones we care about.
@@ -213,7 +216,7 @@ public class DownloadArtifacts {
 
         // generate 1 tree file per project rather than 1 per module
         String treeOutputFile = projectDir.getAbsolutePath() + "/" + Constants.TREE_TXT_FILE;
-        ProcessBuilder mvnDepTree = new ProcessBuilder(osPrefix + "mvn" + osSuffix, "--batch-mode",
+        ProcessBuilder mvnDepTree = new ProcessBuilder(MVNW_PATH.getAbsolutePath() + osSuffix, "--batch-mode",
             "-Dmaven.plugin.validation=VERBOSE",
             "org.apache.maven.plugins:maven-dependency-plugin:" + mavenDepPluginVersion + ":tree",
             "-DoutputFile=" + treeOutputFile, "-DappendOutput=true");
@@ -228,8 +231,8 @@ public class DownloadArtifacts {
         buildJava8Issues(gav, treeOutputFile);
 
         List<String> command = new ArrayList<>();
-        command.addAll(Arrays.asList(osPrefix + "mvn" + osSuffix, "--batch-mode", "-Dmaven.plugin.validation=VERBOSE",
-            "org.owasp:dependency-check-maven:" + owaspDepCheckVersion + ":check", //
+        command.addAll(Arrays.asList(MVNW_PATH.getAbsolutePath() + osSuffix, "--batch-mode",
+            "-Dmaven.plugin.validation=VERBOSE", "org.owasp:dependency-check-maven:" + owaspDepCheckVersion + ":check", //
             "org.owasp:dependency-check-maven:" + owaspDepCheckVersion + ":aggregate", //
             "-Dformat=ALL", //
             "-DskipProvidedScope=true", //
@@ -288,7 +291,7 @@ public class DownloadArtifacts {
 
         // generate the effective-pom
         String effectivePomFile = projectDir.getAbsolutePath() + "/" + Constants.EFFECTIVE_POM_XML_FILE;
-        ProcessBuilder mvnHelpEffective = new ProcessBuilder(osPrefix + "mvn" + osSuffix, "--batch-mode",
+        ProcessBuilder mvnHelpEffective = new ProcessBuilder(MVNW_PATH.getAbsolutePath() + osSuffix, "--batch-mode",
             "-Dmaven.plugin.validation=VERBOSE",
             "org.apache.maven.plugins:maven-help-plugin:" + mavenHelpPluginVersion + ":effective-pom",
             "-Doutput=" + effectivePomFile);
@@ -327,9 +330,10 @@ public class DownloadArtifacts {
      */
     private void generateSbomReport(ArtifactAttributes gav, File projectDir) {
         List<String> command = new ArrayList<>();
-        command.addAll(Arrays.asList(osPrefix + "mvn" + osSuffix, "--batch-mode", "-Dmaven.plugin.validation=VERBOSE",
-            "org.cyclonedx:cyclonedx-maven-plugin:" + cyclonedxMavenPluginVersion + ":makeAggregateBom", //
-            "-DprojectType=application"));
+        command.addAll(
+            Arrays.asList(MVNW_PATH.getAbsolutePath() + osSuffix, "--batch-mode", "-Dmaven.plugin.validation=VERBOSE",
+                "org.cyclonedx:cyclonedx-maven-plugin:" + cyclonedxMavenPluginVersion + ":makeAggregateBom", //
+                "-DprojectType=application"));
 
         // run owasp dependency check
         ProcessBuilder process = new ProcessBuilder(command);
@@ -340,7 +344,8 @@ public class DownloadArtifacts {
     }
 
     /**
-     * This will attempt to find the artifacts build by the repo checked out based on the dependency tree file.
+     * This will attempt to find the artifacts build by the repo checked out based on the dependency
+     * tree file.
      *
      * @param gav to add the artifacts to
      * @param treeOutputFile the file to read if possible
@@ -377,8 +382,10 @@ public class DownloadArtifacts {
         try {
             String rawContents = FileUtils.readFileToString(file, StandardCharsets.UTF_8);
 
-            // the maven model parser expects a single project element, while the effective-pom is wrapping it all in a
-            // projects element. So we are breaking it into the subparts and using the maven parser on each section.
+            // the maven model parser expects a single project element, while the effective-pom is
+            // wrapping it all in a
+            // projects element. So we are breaking it into the subparts and using the maven parser
+            // on each section.
             Pattern pattern = Pattern.compile("(<project .*>)([\\s\\S]*?)(<\\/project>)");
             Matcher matcher = pattern.matcher(rawContents);
             while (matcher.find()) {
@@ -402,8 +409,8 @@ public class DownloadArtifacts {
     }
 
     /**
-     * For improperly deployed apps, the snapshots might not exist in the repo any more. So we're doing a maven install
-     * to be able to do the CVE checks.
+     * For improperly deployed apps, the snapshots might not exist in the repo any more. So we're
+     * doing a maven install to be able to do the CVE checks.
      *
      * @param gav to use
      * @param projectDir the directory that it's in
@@ -416,7 +423,7 @@ public class DownloadArtifacts {
             System.err.println("Running maven install without tests so the other checks can be done.");
             System.err.println("*****************");
 
-            ProcessBuilder mvnInstall = new ProcessBuilder(osPrefix + "mvn" + osSuffix, "--batch-mode",
+            ProcessBuilder mvnInstall = new ProcessBuilder(MVNW_PATH.getAbsolutePath() + osSuffix, "--batch-mode",
                 "-Dmaven.plugin.validation=VERBOSE", "install", "-DskipTests");
             mvnInstall.directory(projectDir);
             run(mvnInstall);
@@ -481,8 +488,8 @@ public class DownloadArtifacts {
     }
 
     /**
-     * try to get a list of the tags, see if we have 1 unique version that ends with the version, and then try to switch
-     * to that.
+     * try to get a list of the tags, see if we have 1 unique version that ends with the version,
+     * and then try to switch to that.
      *
      * @param gav to switch to
      * @param projectDir where the project is already cloned to
