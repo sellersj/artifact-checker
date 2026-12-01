@@ -217,7 +217,7 @@ public class DownloadArtifacts {
         // generate 1 tree file per project rather than 1 per module
         String treeOutputFile = projectDir.getAbsolutePath() + "/" + Constants.TREE_TXT_FILE;
         ProcessBuilder mvnDepTree = new ProcessBuilder(MVNW_PATH.getAbsolutePath() + osSuffix, "--batch-mode",
-            "-Dmaven.plugin.validation=VERBOSE",
+            "-Dmaven.plugin.validation=VERBOSE", "-V",
             "org.apache.maven.plugins:maven-dependency-plugin:" + mavenDepPluginVersion + ":tree",
             "-DoutputFile=" + treeOutputFile, "-DappendOutput=true");
         mvnDepTree.directory(projectDir);
