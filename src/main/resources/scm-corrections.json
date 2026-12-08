@@ -3,7 +3,8 @@
     "implementationTitle": "ALSC - ALSC_AdminEAR",
     "scmProject": "SIS",
     "scmRepo": "alsc-alsc-admin",
-    "artifactId": "ALSC_AdminEAR"
+    "artifactId": "ALSC_AdminEAR",
+    "jiraKey": "CWS"
   },
   {
     "implementationTitle": "CCAA - OSB - Companies Creditors Arrangement Act (CCAA) Internal EAR",
