@@ -160,7 +160,8 @@
     "implementationTitle": "CIPO-fee-service-app - Enterprise Application",
     "scmProject": "CWP",
     "scmRepo": "cipo-fee-service",
-    "artifactId": "CIPO-fee-service-app"
+    "artifactId": "CIPO-fee-service-app",
+    "jiraKey": "CIPOCOMS"
   },
   {
     "implementationTitle": "CIPO-id-transaction-processing-service-app - Enterprise Application",
@@ -201,7 +202,8 @@
     "implementationTitle": "CIPO-tm-information-retrieval-service-app - Enterprise Application",
     "scmProject": "CWP",
     "scmRepo": "cipo-tm-information-retrieval-service",
-    "artifactId": "CIPO-tm-information-retrieval-service-app"
+    "artifactId": "CIPO-tm-information-retrieval-service-app",
+    "jiraKey": "CIPOTM"
   },
   {
     "implementationTitle": "CIPO-tm-madrid-financial-service-app - Enterprise Application",
@@ -236,13 +238,15 @@
     "implementationTitle": "CIPO-tm-transaction-processing-service-app - Enterprise Application",
     "scmProject": "CWP",
     "scmRepo": "cipo-tm-transaction-processing-service",
-    "artifactId": "CIPO-tm-transaction-processing-service-app"
+    "artifactId": "CIPO-tm-transaction-processing-service-app",
+    "jiraKey": "CIPOTM"
   },
   {
     "implementationTitle": "CIPO-tm-user-profile-service-app - Enterprise Application",
     "scmProject": "CWP",
     "scmRepo": "cipo-tm-user-profile-service",
-    "artifactId": "CIPO-tm-user-profile-service-app"
+    "artifactId": "CIPO-tm-user-profile-service-app",
+    "jiraKey": "CIPOTM"
   },
   {
     "implementationTitle": "IRPI Web Service - Enterprise Application",
@@ -331,7 +335,8 @@
     "scmProject": "CWP",
     "scmRepo": "cipo-tm-documents-processing-service",
     "groupId": "ca.gc.ic.cipo.tm",
-    "artifactId": "CIPO-tm-documents-processing-service-app"
+    "artifactId": "CIPO-tm-documents-processing-service-app",
+    "jiraKey": "CIPOTM"
   },
   {
     "implementationTitle": "business-event-service-app",
